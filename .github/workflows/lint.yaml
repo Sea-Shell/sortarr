@@ -7,7 +7,7 @@ on:
 name: Commit lint
 jobs:
   lint:
-    uses: nrkno/github-workflow-semantic-release/.github/workflows/workflow.yaml@b97399abef4d6647db11798db6d81e623b862615 # v4.19.0
+    uses: nrkno/github-workflow-semantic-release/.github/workflows/workflow.yaml@a68fb147ef99f6622453fc7d2976c295e87ffb1f # v5.1.6
     with:
       runs-on: ubuntu-latest
       release-enabled: false
