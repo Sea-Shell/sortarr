@@ -5,10 +5,20 @@ on:
       - main
 
 name: Commit lint
+permissions:
+  contents: read
+
 jobs:
   lint:
-    uses: nrkno/github-workflow-semantic-release/.github/workflows/workflow.yaml@a68fb147ef99f6622453fc7d2976c295e87ffb1f # v5.1.6
-    with:
-      runs-on: ubuntu-latest
-      release-enabled: false
-      lint-enabled: true
+    name: lint / Commit lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Lint commits
+        uses: nrkno/github-action-semantic-release@5afff0e9b820879b997a3e381d09d1dc00 # v0.14.5
+        with:
+          subcommand: lint
